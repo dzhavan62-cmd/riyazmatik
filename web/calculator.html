@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İnteraktiv Kalkulyatorlar — Riyazmatik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Theme Toggle Script -->
+    <script src="js/theme.js"></script>
+    <!-- Calculators Script -->
+    <script defer src="js/calculators.js"></script>
+    <style>
+        .page-hero-banner {
+            background: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.15) 0%, rgba(37, 99, 235, 0.08) 50%, rgba(4, 9, 20, 0) 80%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .solver-card-large {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .solver-card-large:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .input-group-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.25rem 0;
+        }
+
+        .calc-input {
+            flex: 1;
+            min-width: 120px;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .calc-input:focus {
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .calc-output-box {
+            margin-top: 1.25rem;
+            padding: 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            border-left: 4px solid #38bdf8;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link active">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link">Qrafik</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login">Daxil ol</a>
+                <a href="#" class="btn-register">Qeydiyyat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1200px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- HERO BANNER -->
+        <div class="page-hero-banner">
+            <div class="badge-pill" style="margin-bottom: 0.8rem;">⚡ Addım-Addım Riyazi Həlledicilər</div>
+            <h1 style="font-size: 2.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.6rem;">İnteraktiv Riyaziyyat Kalkulyatorları</h1>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto; font-size: 0.95rem;">Əmsalları daxil edin və tənliklərin, Pifaqor hipotenuza hesablamalarının, faiz və dairə məsələlərinin addım-addım həllini görün.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 1.75rem;">
+
+            <!-- CALCULATOR 1: KVADRAT TƏNLİK -->
+            <div class="solver-card-large">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-main);">🧮 Kvadrat Tənlik Həlledicisi</h2>
+                    <span class="badge badge-blue">Cəbr</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">ax² + bx + c = 0 tənliyinin a, b, c əmsallarını daxil edin:</p>
+
+                <div class="input-group-row">
+                    <input type="number" id="quad-a" class="calc-input" placeholder="Əmsal a" value="1">
+                    <input type="number" id="quad-b" class="calc-input" placeholder="Əmsal b" value="-5">
+                    <input type="number" id="quad-c" class="calc-input" placeholder="Əmsal c" value="6">
+                </div>
+
+                <button onclick="solveQuadratic()" class="btn-hero-primary" style="width: 100%; justify-content: center;">Tənliyi Həll Et &rarr;</button>
+
+                <div id="quad-res" class="calc-output-box">
+                    Nəticə daxil etdikdən sonra burada görünəcək.
+                </div>
+            </div>
+
+            <!-- CALCULATOR 2: PIFAQOR TEOREMİ -->
+            <div class="solver-card-large">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-main);">📐 Pifaqor Teoremi və Üçbucaq</h2>
+                    <span class="badge badge-blue" style="background:rgba(16,185,129,0.15); color:#34d399; border-color:rgba(16,185,129,0.3);">Həndəsə</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Düzbucaqlı üçbucağın katetlərini (a və b) daxil edin:</p>
+
+                <div class="input-group-row">
+                    <input type="number" id="pyth-a" class="calc-input" placeholder="Katet a" value="3">
+                    <input type="number" id="pyth-b" class="calc-input" placeholder="Katet b" value="4">
+                </div>
+
+                <button onclick="solvePythagoras()" class="btn-hero-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #10b981, #059669);">Hipotenuzu və Sahəni Tap &rarr;</button>
+
+                <div id="pyth-res" class="calc-output-box" style="border-left-color: #10b981;">
+                    Nəticə daxil etdikdən sonra burada görünəcək.
+                </div>
+            </div>
+
+            <!-- CALCULATOR 3: DAİRƏ VƏ ÇEVRƏ -->
+            <div class="solver-card-large">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-main);">⭕ Dairə və Çevrə Kalkulyatoru</h2>
+                    <span class="badge badge-blue" style="background:rgba(6,182,212,0.15); color:#22d3ee; border-color:rgba(6,182,212,0.3);">Həndəsə</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Çevrənin radiusunu (r) daxil edin:</p>
+
+                <div class="input-group-row">
+                    <input type="number" id="circle-r" class="calc-input" placeholder="Radius r" value="5">
+                </div>
+
+                <button onclick="solveCircle()" class="btn-hero-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #06b6d4, #0891b2);">Sahə və Uzunluğu Hesabla &rarr;</button>
+
+                <div id="circle-res" class="calc-output-box" style="border-left-color: #22d3ee;">
+                    Nəticə daxil etdikdən sonra burada görünəcək.
+                </div>
+            </div>
+
+            <!-- CALCULATOR 4: FAİZ KALKULYATORU -->
+            <div class="solver-card-large">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--text-main);">📊 Faiz Kalkulyatoru</h2>
+                    <span class="badge badge-blue" style="background:rgba(249,115,22,0.15); color:#fb923c; border-color:rgba(249,115,22,0.3);">Hesab</span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">Ədədi (N) və faiz göstəricisini (p%) daxil edin:</p>
+
+                <div class="input-group-row">
+                    <input type="number" id="perc-n" class="calc-input" placeholder="Ədəd N" value="200">
+                    <input type="number" id="perc-p" class="calc-input" placeholder="Faiz p%" value="15">
+                </div>
+
+                <button onclick="solvePercentage()" class="btn-hero-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #f97316, #ea580c);">Faizi Hesabla &rarr;</button>
+
+                <div id="perc-res" class="calc-output-box" style="border-left-color: #fb923c;">
+                    Nəticə daxil etdikdən sonra burada görünəcək.
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        function solveCircle() {
+            const r = parseFloat(document.getElementById('circle-r').value);
+            const resBox = document.getElementById('circle-res');
+
+            if (isNaN(r) || r <= 0) {
+                resBox.innerHTML = '<span style="color:#ef4444;">Xahiş olunur müsbət radius daxil edin.</span>';
+                return;
+            }
+
+            const d = 2 * r;
+            const L = (2 * Math.PI * r).toFixed(2);
+            const S = (Math.PI * r * r).toFixed(2);
+
+            resBox.innerHTML = `
+                <div><strong>1. Diametr:</strong> d = 2r = 2 · ${r} = ${d} sm</div>
+                <div><strong>2. Çevrənin Uzunluğu:</strong> L = 2π r ≈ ${L} sm</div>
+                <div><strong>3. Dairənin Sahəsi:</strong> S = π r² ≈ ${S} sm²</div>
+            `;
+        }
+
+        function solvePercentage() {
+            const N = parseFloat(document.getElementById('perc-n').value);
+            const p = parseFloat(document.getElementById('perc-p').value);
+            const resBox = document.getElementById('perc-res');
+
+            if (isNaN(N) || isNaN(p)) {
+                resBox.innerHTML = '<span style="color:#ef4444;">Xahiş olunur düzgün ədədlər daxil edin.</span>';
+                return;
+            }
+
+            const val = (N * p) / 100;
+            const inc = N + val;
+            const dec = N - val;
+
+            resBox.innerHTML = `
+                <div><strong>1. ${N} ədədinin ${p}%-i:</strong> ${N} · (${p} / 100) = <strong>${val}</strong></div>
+                <div><strong>2. ${p}% artırıldıqda:</strong> ${N} + ${val} = <strong>${inc}</strong></div>
+                <div><strong>3. ${p}% azaldıldıqda:</strong> ${N} - ${val} = <strong>${dec}</strong></div>
+            `;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            solveCircle();
+            solvePercentage();
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>

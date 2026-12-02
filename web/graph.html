@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Search Console Official Site Ownership Verification Tag -->
+    <meta name="google-site-verification" content="j5_kbu6j9erb0_5JA5HP8WKaPwFefcpN-h-X9lGwJqE" />
+
+    <title>2D Qrafik və Əllə Çəkim Studio — Riyazmatik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Theme & Graph Script -->
+    <script src="js/theme.js"></script>
+    <script defer src="js/graph.js"></script>
+    <style>
+        .page-hero-banner {
+            background: radial-gradient(circle at 50% 20%, rgba(6, 182, 212, 0.15) 0%, rgba(37, 99, 235, 0.08) 50%, rgba(4, 9, 20, 0) 80%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .mode-toggle-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .mode-tab-btn {
+            padding: 0.75rem 1.8rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mode-tab-btn:hover, .mode-tab-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+        }
+
+        .graph-controls-card {
+            background: #091124;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .shape-tool-btn {
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .shape-tool-btn:hover, .shape-tool-btn.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border-color: #10b981;
+        }
+
+        .dim-input {
+            width: 100px;
+            padding: 0.5rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .dim-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+        }
+
+        .canvas-box {
+            background: #020617;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        canvas {
+            width: 100%;
+            height: 500px;
+            display: block;
+            touch-action: none;
+        }
+
+        .preset-pill {
+            padding: 0.4rem 0.95rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #38bdf8;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .preset-pill:hover {
+            background: rgba(56, 189, 248, 0.15);
+            border-color: #38bdf8;
+            color: #fff;
+        }
+
+        .rating-result-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            margin-top: 1.25rem;
+            border-left: 4px solid #10b981;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link active">Qrafik & Çəkim</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Karanlık Mod"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login">Daxil ol</a>
+                <a href="#" class="btn-register">Qeydiyyat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- HERO BANNER -->
+        <div class="page-hero-banner">
+            <div class="badge-pill" style="margin-bottom: 0.8rem;">📈 2D Qrafiklər və Əllə Fiqur Çəkim Studio</div>
+            <h1 style="font-size: 2.3rem; font-weight: 800; color: #fff; margin-bottom: 0.6rem;">Funksiya Qrafikləri və Fiqur Qiymətləndirmə</h1>
+            <p style="color: #94a3b8; max-width: 680px; margin: 0 auto; font-size: 0.95rem;">Funksiya qrafiklərini çəkin və ya ekran üzərində əlinizlə fiqurların xüsusi ölçülərini verərək qrafikini qurun.</p>
+        </div>
+
+        <!-- MODE TOGGLE TABS -->
+        <div class="mode-toggle-row">
+            <button class="mode-tab-btn active" id="tab-graph" onclick="switchStudioMode('graph')">
+                <i data-lucide="trending-up" style="width:18px; height:18px;"></i> 2D Funksiya Qrafiki
+            </button>
+            <button class="mode-tab-btn" id="tab-draw" onclick="switchStudioMode('draw')">
+                <i data-lucide="pen-tool" style="width:18px; height:18px;"></i> Əllə & Ölçülü Fiqur Çək
+            </button>
+        </div>
+
+        <!-- VIEW 1: 2D FUNCTION GRAPH PLOTTER -->
+        <div id="view-graph-mode">
+            <div class="graph-controls-card">
+                <div style="display: flex; gap: 1.25rem; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex: 2; min-width: 280px;">
+                        <label for="funcInput" style="display: block; font-size: 0.85rem; font-weight:700; color: #94a3b8; margin-bottom: 0.4rem;">y = f(x) Funksiyasının İfadəsi:</label>
+                        <input type="text" id="funcInput" class="search-bar" style="width: 100%; padding:0.75rem 1rem; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#fff; font-size:1.1rem; font-weight:700;" value="x^2 - 4" placeholder="Məsələn: x^2 - 4, sin(x), 2*x + 1">
+                    </div>
+
+                    <div>
+                        <label for="lineColor" style="display: block; font-size: 0.85rem; font-weight:700; color: #94a3b8; margin-bottom: 0.4rem;">Xəttin Rəngi:</label>
+                        <input type="color" id="lineColor" value="#38bdf8" style="height: 46px; width: 70px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; background: transparent; padding:0;">
+                    </div>
+
+                    <button onclick="plotFunction()" class="btn-hero-primary" style="height: 46px; padding: 0 1.75rem;">Qrafiki Çək &rarr;</button>
+                </div>
+
+                <!-- PRESET BUTTONS -->
+                <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;">
+                    <span style="font-size: 0.85rem; color: #64748b; font-weight:700;">Hazır Nümunələr:</span>
+                    <button onclick="setPreset('2*x + 1')" class="preset-pill">y = 2x + 1 (Xətti)</button>
+                    <button onclick="setPreset('x^2 - 4')" class="preset-pill">y = x² - 4 (Parabola)</button>
+                    <button onclick="setPreset('sin(x)')" class="preset-pill">y = sin(x) (Sinusoid)</button>
+                    <button onclick="setPreset('cos(2*x)')" class="preset-pill">y = cos(2x)</button>
+                    <button onclick="setPreset('x^3 - 3*x')" class="preset-pill">y = x³ - 3x (Kubik)</button>
+                    <button onclick="setPreset('1/x')" class="preset-pill">y = 1/x (Hiperbola)</button>
+                    <button onclick="setPreset('sqrt(abs(x))')" class="preset-pill">y = √|x|</button>
+                </div>
+            </div>
+
+            <div class="canvas-box">
+                <canvas id="graphCanvas"></canvas>
+            </div>
+
+            <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; gap: 0.75rem;">
+                    <button onclick="zoom(1)" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">🔍 Yaxınlaşdır (+)</button>
+                    <button onclick="zoom(-1)" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">🔍 Uzaqlaşdır (-)</button>
+                    <button onclick="resetView()" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">🔄 Mərkəzi Sıfırla</button>
+                </div>
+                <div style="font-size: 0.82rem; color: #64748b;">
+                    💡 Siçan və ya barmaqla sürüşdürərək koordinat müstəvisini hərəkət etdirin.
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: FREEHAND & CUSTOM MEASUREMENT GEOMETRY DRAWING STUDIO -->
+        <div id="view-draw-mode" style="display: none;">
+            <div class="graph-controls-card">
+
+                <!-- PRESET SHAPES TOOLBAR -->
+                <div style="margin-bottom: 1.25rem; display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;">
+                    <span style="font-size: 0.85rem; color: #94a3b8; font-weight:700;">Fiqur Seçimi:</span>
+                    <button onclick="selectShapeTool('free', this)" class="shape-tool-btn active">✏️ Sərbəst Qələm</button>
+                    <button onclick="selectShapeTool('square', this)" class="shape-tool-btn">⬛ Kvadrat</button>
+                    <button onclick="selectShapeTool('rect', this)" class="shape-tool-btn">▭ Düzbucaqlı</button>
+                    <button onclick="selectShapeTool('right_triangle', this)" class="shape-tool-btn">📐 Düzbucaqlı Üçbucaq</button>
+                    <button onclick="selectShapeTool('triangle', this)" class="shape-tool-btn">🔺 Üçbucaq</button>
+                    <button onclick="selectShapeTool('circle', this)" class="shape-tool-btn">⭕ Dairə</button>
+                    <button onclick="selectShapeTool('rhombus', this)" class="shape-tool-btn">🔷 Romb</button>
+                </div>
+
+                <!-- DYNAMIC CUSTOM DIMENSIONS INPUT BOX -->
+                <div id="custom-dim-box" style="display: none; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.25rem;">
+                    <span style="font-size: 0.85rem; color: #34d399; font-weight:700; margin-right: 1rem;">📏 Ölçüləri Daxil Edin:</span>
+                    <div id="dim-inputs-row" style="display: inline-flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <!-- Rendered dynamically depending on selected shape tool -->
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1rem;">
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <div>
+                            <label style="display: block; font-size: 0.8rem; font-weight:700; color: #94a3b8; margin-bottom: 0.3rem;">Qələm Rəngi:</label>
+                            <input type="color" id="drawPenColor" value="#10b981" style="height: 38px; width: 55px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; background: transparent;">
+                        </div>
+
+                        <div>
+                            <label style="display: block; font-size: 0.8rem; font-weight:700; color: #94a3b8; margin-bottom: 0.3rem;">Qələm Qalınlığı:</label>
+                            <input type="range" id="drawPenSize" min="2" max="12" value="4" style="width: 100px; accent-color: #10b981;">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button onclick="clearFreehandCanvas()" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.55rem 1.1rem;">🗑️ Təmizlə</button>
+                        <button onclick="analyzeAndRateDrawing()" class="btn-hero-primary" style="font-size: 0.85rem; padding: 0.55rem 1.4rem; background: linear-gradient(135deg, #10b981, #059669);">⭐ Ölçü & Qiymətləndir &rarr;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FREEHAND & PRESET CANVAS -->
+            <div class="canvas-box">
+                <canvas id="drawCanvas"></canvas>
+            </div>
+
+            <!-- RATING RESULT CARD -->
+            <div id="rating-result-card" class="rating-result-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <div>
+                        <div id="detected-shape-title" style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem;">Fiqur: Kvadrat</div>
+                        <div id="detected-shape-stats" style="font-size: 0.88rem; color: #94a3b8;">Perimetr: 420 px | Sahə: ~11,000 px²</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div id="rating-stars" style="font-size: 1.5rem; color: #facc15;">⭐⭐⭐⭐⭐</div>
+                        <div id="rating-score-percent" style="font-size: 1.2rem; font-weight: 900; color: #34d399;">100% Dəqiqlik Balı</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

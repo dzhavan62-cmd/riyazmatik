@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sınaqlar (9, 10, 11-ci Siniflər) — Riyazmatik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Theme Toggle Script -->
+    <script src="js/theme.js"></script>
+    <!-- Tests Data & Quiz Script -->
+    <script src="js/tests-data.js"></script>
+    <script defer src="js/quiz.js"></script>
+    <style>
+        .quiz-container-box {
+            background: #091124;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            width: 100%;
+        }
+
+        .grade-filter-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+        }
+
+        .grade-btn {
+            padding: 0.65rem 1.6rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .grade-btn:hover, .grade-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+        }
+
+        .category-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .cat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 1.6rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cat-card:hover {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+
+        .quiz-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .timer-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .palette-grid {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .palette-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .palette-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .palette-btn.answered {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            border-color: #10b981;
+        }
+
+        .quiz-opt-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt-btn:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .quiz-opt-btn.selected {
+            background: rgba(59, 130, 246, 0.25);
+            border-color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .opt-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .review-item {
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .review-item.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+        }
+
+        .review-item.wrong {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link active">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link">Qrafik</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <span class="search-icon"><i data-lucide="search" style="width:16px; height:16px;"></i></span>
+                    <input type="text" placeholder="Axtar..." aria-label="Axtarış">
+                </div>
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login">Daxil ol</a>
+                <a href="#" class="btn-register">Qeydiyyat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- SETUP VIEW: CHOOSE EXAM BY GRADE AND TOPIC -->
+        <div id="quiz-setup-view" class="quiz-container-box">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div class="badge-pill" style="margin-bottom: 0.8rem;">🎯 9, 10 və 11-ci Sinif İmtahan Sınaqları</div>
+                <h1 style="font-size: 2.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">Sınaq İmtahanları Portalı</h1>
+                <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto;">Siniflər və mövzular üzrə təsnif olunmuş rəsmi imtahan testləri və canlı həllər.</p>
+            </div>
+
+            <!-- Grade Filter Buttons -->
+            <div class="grade-filter-row">
+                <button class="grade-btn active" onclick="filterQuizzesByGrade(0, this)">Bütün Siniflər</button>
+                <button class="grade-btn" onclick="filterQuizzesByGrade(9, this)">9-cu Sinif Sınaqları</button>
+                <button class="grade-btn" onclick="filterQuizzesByGrade(10, this)">10-cu Sinif Sınaqları</button>
+                <button class="grade-btn" onclick="filterQuizzesByGrade(11, this)">11-ci Sinif Sınaqları</button>
+            </div>
+
+            <!-- EXAM CARDS GRID (RENDERED DYNAMICALLY FROM JS DATA) -->
+            <div class="category-select-grid" id="exam-cards-container">
+            </div>
+        </div>
+
+        <!-- ACTIVE QUIZ VIEW -->
+        <div id="quiz-active-view" class="quiz-container-box" style="display: none; max-width: 1000px; margin: 0 auto;">
+            <div class="quiz-header-bar">
+                <div>
+                    <span id="active-quiz-title" style="font-size: 1.1rem; font-weight: 800; color: #38bdf8; margin-right: 1rem;">Sınaq</span>
+                    <span id="q-counter-text" style="font-size: 1rem; font-weight: 700; color: #06b6d4;">Sual 1 / 25</span>
+                </div>
+                <div class="timer-badge" id="timer-display">⏱ 20:00</div>
+            </div>
+
+            <!-- Palette Grid -->
+            <div class="palette-grid" id="question-palette">
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="q-text" style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.8rem; line-height: 1.4; color: var(--text-main);">Sual yüklənir...</h3>
+
+            <!-- Options Box -->
+            <div id="q-options-box" style="margin-bottom: 2rem;">
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <div>
+                    <button id="btn-prev-q" onclick="prevQuestion()" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.6rem 1.2rem;">&larr; Əvvəlki</button>
+                    <button id="btn-next-q" onclick="nextQuestion()" class="btn-hero-secondary" style="font-size: 0.85rem; padding: 0.6rem 1.2rem;">Növbəti Sual &rarr;</button>
+                </div>
+                <button onclick="finishQuiz()" class="btn-hero-primary" style="background: linear-gradient(135deg, #10b981, #059669);">Sınağı Yekunlaşdır</button>
+            </div>
+        </div>
+
+        <!-- RESULT VIEW -->
+        <div id="quiz-result-view" class="quiz-container-box" style="display: none; max-width: 1000px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: #34d399;">Sınaq Yekunlaşdı! 🎉</h2>
+                <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Düzgün Cavablar</div>
+                        <div id="res-score-text" style="font-size: 2rem; font-weight: 900; color: #38bdf8;">0 / 0</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Nəticə Faiziniz</div>
+                        <div id="res-percent-text" style="font-size: 2rem; font-weight: 900; color: #34d399;">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--text-main);">Sualların Analizi və İzahları:</h3>
+            <div id="res-review-box">
+            </div>
+
+            <div style="text-align: center; margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="restartQuizSetup()" class="btn-hero-secondary">Yenidən Sınaq Seç &rarr;</button>
+                <a href="results.html" class="btn-hero-primary">Nəticələrimə və Reytingə Bax &rarr;</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

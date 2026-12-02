@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mövzular və Dərslər Portalı — Riyazmatik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Theme Toggle Script -->
+    <script src="js/theme.js"></script>
+    <!-- Auth Script -->
+    <script src="js/auth.js"></script>
+    <style>
+        .dashboard-hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.25) 0%, rgba(124, 58, 237, 0.2) 50%, rgba(6, 182, 212, 0.15) 100%), url('images/hero-art-3d.png');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .dashboard-hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(4, 9, 20, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 1;
+        }
+
+        .dashboard-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .resource-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .resource-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+        }
+
+        .resource-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .stats-banner-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link active">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link">Qrafik</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <span class="search-icon"><i data-lucide="search" style="width:16px; height:16px;"></i></span>
+                    <input type="text" placeholder="Axtar..." aria-label="Axtarış">
+                </div>
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login">Daxil ol</a>
+                <a href="#" class="btn-register">Qeydiyyat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- DASHBOARD HERO BANNER -->
+        <div class="dashboard-hero">
+            <div class="dashboard-hero-overlay"></div>
+            <div class="dashboard-hero-content">
+                <div class="badge-pill" style="margin-bottom: 1rem; background: rgba(37, 99, 235, 0.2); color: #60a5fa; border-color: rgba(37, 99, 235, 0.4);">
+                    🎓 Riyazmatik Öz İnteraktiv Bölmələri
+                </div>
+                <h1 style="font-size: 2.6rem; font-weight: 800; color: #fff; margin-bottom: 0.8rem; line-height: 1.2;">
+                    Riyaziyyatı Peşəkar Öyrən! 📚
+                </h1>
+                <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.75rem;">
+                    Portalımızın rəsmi sınaqları, kalkulyatorları, düstur bazası və 2D çəkim studio kartları — dərslərə keçid etmək üçün istədiyiniz karta vurun.
+                </p>
+                <a href="quiz.html" class="btn-hero-primary" style="padding: 0.85rem 1.8rem;">
+                    Sınağa Başla <i data-lucide="arrow-right" style="width:18px; height:18px;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- STATS & PROGRESS ROW -->
+        <div class="stats-banner-row">
+            <div class="stat-card-item">
+                <div style="width:50px; height:50px; border-radius:14px; background:rgba(37, 99, 235, 0.15); color:#60a5fa; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+                    📊
+                </div>
+                <div>
+                    <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Ümumi Tərəqqi</div>
+                    <div style="font-size:1.4rem; font-weight:800; color:var(--text-main);">78% Mənimsəmə</div>
+                </div>
+            </div>
+
+            <div class="stat-card-item">
+                <div style="width:50px; height:50px; border-radius:14px; background:rgba(16, 185, 129, 0.15); color:#34d399; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+                    🏆
+                </div>
+                <div>
+                    <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Sınaq Baza</div>
+                    <div style="font-size:1.4rem; font-weight:800; color:var(--text-main);">325 Sual</div>
+                </div>
+            </div>
+
+            <div class="stat-card-item">
+                <div style="width:50px; height:50px; border-radius:14px; background:rgba(249, 115, 22, 0.15); color:#fb923c; display:flex; align-items:center; justify-content:center; font-size:1.4rem;">
+                    🎬
+                </div>
+                <div>
+                    <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Sayt Bölmələri</div>
+                    <div style="font-size:1.4rem; font-weight:800; color:var(--text-main);">6 Əsas Bölmə</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION TITLE -->
+        <div style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div>
+                <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-main);">🌐 Riyazmatik Saytımızın Bölmələri</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Hər hansı bir karta vuraraq birbaşa saytımızın müvafiq dərslərinə və sınaqlarına keçə bilərsiniz.</p>
+            </div>
+        </div>
+
+        <!-- INTERNAL LESSONS & FEATURE CARDS GRID (LINKED TO OUR OWN SITE) -->
+        <div class="resources-grid">
+
+            <!-- Card 1: Sınaqlar Portalı -->
+            <a href="quiz.html" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(59, 130, 246, 0.15); color:#60a5fa;">🎯</div>
+                        <span class="badge badge-blue">Sınaqlar</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">İmtahan Sınaqları Portalı</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        9, 10 və 11-ci siniflər üzrə 325 suallı imtahan sınaqları, 20 dəqiqəlik sayğac və həllər.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem;">
+                    Sınağa Başla <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+            <!-- Card 2: Düsturlar Bazası -->
+            <a href="calculators.html" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(6, 182, 212, 0.15); color:#22d3ee;">📖</div>
+                        <span class="badge badge-blue">Düsturlar</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Rəsmi Düsturlar Portalı</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        Cəbr, həndəsə, triqonometriya və analiz düsturları, axtarış xanası və kopyalama.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem; background:linear-gradient(135deg, #06b6d4, #0891b2);">
+                    Düsturlara Bax <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+            <!-- Card 3: İnteraktiv Kalkulyatorlar -->
+            <a href="calculator.html" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(124, 58, 237, 0.15); color:#c084fc;">🧮</div>
+                        <span class="badge badge-blue">Kalkulyator</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Riyaziyyat Kalkulyatoru</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        Kvadrat tənliklər ($ax^2+bx+c=0$), Pifaqor teoremi, Dairə və Faiz addım-addım həlləri.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem; background:linear-gradient(135deg, #7c3aed, #6d28d9);">
+                    Kalkulyatoru Aç <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+            <!-- Card 4: 9-cu Sinif Ekspert Sınağı -->
+            <a href="quiz.html?grade=9&topic=ekspert_sinag_9" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(16, 185, 129, 0.15); color:#34d399;">⭐</div>
+                        <span class="badge badge-blue" style="background:rgba(16,185,129,0.15); color:#34d399; border-color:rgba(16,185,129,0.3);">9-cu Sinif</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">9-cu Sinif Ekspert Sınağı</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        I, II və III hissələr üzrə 25 sualdan ibarət tam izahlı ekspert sınaq imtahanı.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem; background:linear-gradient(135deg, #10b981, #059669);">
+                    Sınağı İşlə <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+            <!-- Card 5: 2D Qrafik & Çəkim Studio -->
+            <a href="graph.html" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(249, 115, 22, 0.15); color:#fb923c;">📈</div>
+                        <span class="badge badge-blue" style="background:rgba(249,115,22,0.15); color:#fb923c; border-color:rgba(249,115,22,0.3);">Qrafik Studio</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">2D Qrafik Və Fiqur Studio</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        Funksiya qrafiklərinin çəkilməsi, barmaqla sərbəst çəkim, ölçü daxiletmə və qiymətləndirmə.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem; background:linear-gradient(135deg, #f97316, #ea580c);">
+                    Studioya Keç <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+            <!-- Card 6: İmtahan Nəticələri Və Reyting -->
+            <a href="results.html" class="resource-card">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                        <div class="resource-icon-box" style="background:rgba(236, 72, 153, 0.15); color:#f472b6;">🏆</div>
+                        <span class="badge badge-blue" style="background:rgba(236,72,153,0.15); color:#f472b6; border-color:rgba(236,72,153,0.3);">Nəticələr</span>
+                    </div>
+                    <h3 style="font-size:1.3rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Nəticələr Və Liderlər</h3>
+                    <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.5; margin-bottom:1.5rem;">
+                        Şəxsi sınaq tarixçəniz, cavabların analizi və Osmanlı Osman başda olmaqla Liderlər Lövhəsi.
+                    </p>
+                </div>
+                <div class="btn-hero-primary" style="justify-content:center; font-size:0.88rem; background:linear-gradient(135deg, #ec4899, #db2777);">
+                    Reytingə Bax <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- ANNOUNCEMENT BANNER -->
+        <div style="background:linear-gradient(135deg, rgba(124, 58, 237, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%); border:1px solid rgba(168,85,247,0.3); border-radius:24px; padding:2rem; text-align:center;">
+            <div style="font-size:3rem;">🎬</div>
+            <h2 style="font-size:1.8rem; font-weight:800; color:var(--text-main); margin-bottom:0.5rem;">Digər Dərslər Və Video İzahlar Yaxında Əlavə Ediləcək!</h2>
+            <p style="color:var(--text-muted); max-width:600px; margin:0 auto 1rem;">Riyazmatik komandası olaraq sizlər üçün müəllim izahlı video dərsləri və qəbul suallarının canlı həllərini hazırlayırıq.</p>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

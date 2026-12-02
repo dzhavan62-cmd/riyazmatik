@@ -1,0 +1,744 @@
+{
+  "title": "Riyaziyyat qaydaları və düsturları",
+  "language": "az",
+  "version": "1.0",
+  "description": "Məktəb riyaziyyatının əsas mövzuları, qaydaları və düsturları. Məzmun sinif və bölmələr üzrə genişləndirilə bilər.",
+  "categories": [
+    {
+      "id": "ededi_emeller",
+      "name": "Ədədlər və hesab əməlləri",
+      "topics": [
+        {
+          "id": "natural_ededler",
+          "name": "Natural ədədlər",
+          "rules": [
+            "Natural ədədlər saymaq üçün istifadə olunur: 1, 2, 3, ...",
+            "Toplama və vurma yerdəyişmə xassəsinə malikdir."
+          ],
+          "formulas": [
+            {
+              "name": "Toplamanın yerdəyişmə xassəsi",
+              "expression": "a + b = b + a"
+            },
+            {
+              "name": "Vurmanın yerdəyişmə xassəsi",
+              "expression": "a · b = b · a"
+            }
+          ],
+          "examples": [
+            {
+              "question": "7 + 5",
+              "answer": "12"
+            }
+          ]
+        },
+        {
+          "id": "tam_ededler",
+          "name": "Tam ədədlər",
+          "rules": [
+            "Müsbət ədədlər sıfırdan böyük, mənfi ədədlər sıfırdan kiçikdir.",
+            "Eyni işarəli ədədlər toplanarkən modulları toplanır və ortaq işarə saxlanılır.",
+            "Müxtəlif işarəli ədədlər toplanarkən modulların fərqi tapılır və böyük modulun işarəsi götürülür."
+          ],
+          "formulas": [
+            {
+              "name": "Əks ədəd",
+              "expression": "a + (−a) = 0"
+            },
+            {
+              "name": "İşarələrin vurulması",
+              "expression": "(+)·(+) = +; (−)·(−) = +; (+)·(−) = −"
+            }
+          ]
+        },
+        {
+          "id": "kesrler",
+          "name": "Adi kəsrlər",
+          "rules": [
+            "Məxrəclər eynidirsə, surətlər toplanır və ya çıxılır.",
+            "Məxrəclər fərqlidirsə, əvvəl ortaq məxrəc tapılır.",
+            "Kəsrləri bölərkən ikinci kəsr tərsinə çevrilib vurulur."
+          ],
+          "formulas": [
+            {
+              "name": "Toplama",
+              "expression": "a/b + c/b = (a+c)/b"
+            },
+            {
+              "name": "Vurma",
+              "expression": "(a/b) · (c/d) = (a·c)/(b·d)"
+            },
+            {
+              "name": "Bölmə",
+              "expression": "(a/b) : (c/d) = (a·d)/(b·c)"
+            }
+          ]
+        },
+        {
+          "id": "onluq_kesrler",
+          "name": "Onluq kəsrlər",
+          "rules": [
+            "Toplama və çıxmada vergüllər alt-alta yazılır.",
+            "10, 100, 1000-ə vurduqda vergül uyğun olaraq 1, 2, 3 rəqəm sağa sürüşür.",
+            "10, 100, 1000-ə böldükdə vergül uyğun olaraq 1, 2, 3 rəqəm sola sürüşür."
+          ],
+          "formulas": [
+            {
+              "name": "Faizin onluq kəsrə çevrilməsi",
+              "expression": "p% = p/100"
+            }
+          ]
+        },
+        {
+          "id": "faiz",
+          "name": "Faiz",
+          "rules": [
+            "Faiz yüzdə bir hissə deməkdir.",
+            "Ədədin faizini tapmaq üçün ədədi faiz göstəricisinə vurub 100-ə bölürük."
+          ],
+          "formulas": [
+            {
+              "name": "Ədədin p faizi",
+              "expression": "N · p / 100"
+            },
+            {
+              "name": "Faizini tapmaq",
+              "expression": "(hissə / tam) · 100%"
+            },
+            {
+              "name": "Faiz qədər artırma",
+              "expression": "N · (1 + p/100)"
+            },
+            {
+              "name": "Faiz qədər azaltma",
+              "expression": "N · (1 − p/100)"
+            }
+          ]
+        },
+        {
+          "id": "nisbet_proporsiya",
+          "name": "Nisbət və tənasüb",
+          "rules": [
+            "Nisbət iki kəmiyyətin bölünməsi ilə müqayisəsidir.",
+            "Tənasübdə kənar hədlərin hasili orta hədlərin hasilinə bərabərdir."
+          ],
+          "formulas": [
+            {
+              "name": "Tənasüb",
+              "expression": "a/b = c/d  ⇒  a·d = b·c"
+            },
+            {
+              "name": "Düz mütənasiblik",
+              "expression": "y = kx"
+            },
+            {
+              "name": "Tərs mütənasiblik",
+              "expression": "y = k/x"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cebr",
+      "name": "Cəbr",
+      "topics": [
+        {
+          "id": "ifadeler",
+          "name": "Cəbri ifadələr",
+          "rules": [
+            "Oxşar hədlər toplanarkən əmsallar toplanır, hərf hissəsi dəyişmir.",
+            "Mötərizəni açarkən mötərizə qarşısındakı vuruq hər həddə vurulur."
+          ],
+          "formulas": [
+            {
+              "name": "Paylama xassəsi",
+              "expression": "a(b + c) = ab + ac"
+            },
+            {
+              "name": "Ortaq vuruğun mötərizəyə alınması",
+              "expression": "ab + ac = a(b + c)"
+            }
+          ]
+        },
+        {
+          "id": "qisaldilmis_vurma",
+          "name": "Qısa vurma düsturları",
+          "rules": [
+            "Bu düsturlar ifadələri sürətli açmaq və vuruqlara ayırmaq üçün istifadə olunur."
+          ],
+          "formulas": [
+            {
+              "name": "Cəmin kvadratı",
+              "expression": "(a+b)² = a² + 2ab + b²"
+            },
+            {
+              "name": "Fərqin kvadratı",
+              "expression": "(a−b)² = a² − 2ab + b²"
+            },
+            {
+              "name": "Kvadratlar fərqi",
+              "expression": "a² − b² = (a−b)(a+b)"
+            },
+            {
+              "name": "Cəmin kubu",
+              "expression": "(a+b)³ = a³ + 3a²b + 3ab² + b³"
+            },
+            {
+              "name": "Fərqin kubu",
+              "expression": "(a−b)³ = a³ − 3a²b + 3ab² − b³"
+            },
+            {
+              "name": "Kubların cəmi",
+              "expression": "a³+b³ = (a+b)(a²−ab+b²)"
+            },
+            {
+              "name": "Kubların fərqi",
+              "expression": "a³−b³ = (a−b)(a²+ab+b²)"
+            }
+          ]
+        },
+        {
+          "id": "quvvetler",
+          "name": "Qüvvət və kök",
+          "rules": [
+            "Eyni əsaslı qüvvətlər vurularkən üstlər toplanır.",
+            "Eyni əsaslı qüvvətlər bölünərkən üstlər çıxılır (əsas sıfır deyil).",
+            "Sıfırdan fərqli ədədin sıfırıncı qüvvəti 1-dir."
+          ],
+          "formulas": [
+            {
+              "name": "Qüvvətlərin hasili",
+              "expression": "a^m · a^n = a^(m+n)"
+            },
+            {
+              "name": "Qüvvətlərin nisbəti",
+              "expression": "a^m / a^n = a^(m−n), a ≠ 0"
+            },
+            {
+              "name": "Qüvvətin qüvvəti",
+              "expression": "(a^m)^n = a^(mn)"
+            },
+            {
+              "name": "Hasilin qüvvəti",
+              "expression": "(ab)^n = a^n b^n"
+            },
+            {
+              "name": "Mənfi üst",
+              "expression": "a^(−n) = 1/a^n, a ≠ 0"
+            },
+            {
+              "name": "Kvadrat kök",
+              "expression": "√(a²) = |a|"
+            }
+          ]
+        },
+        {
+          "id": "xetti_tenlik",
+          "name": "Xətti tənlik",
+          "rules": [
+            "Tənliyin hər iki tərəfinə eyni ədəd əlavə etmək və ya hər iki tərəfi eyni sıfırdan fərqli ədədə vurmaq olar.",
+            "Naməlumun əmsalı sıfırdan fərqli olmalıdır."
+          ],
+          "formulas": [
+            {
+              "name": "Xətti tənliyin həlli",
+              "expression": "ax + b = 0  ⇒  x = −b/a, a ≠ 0"
+            }
+          ]
+        },
+        {
+          "id": "kvadrat_tenlik",
+          "name": "Kvadrat tənlik",
+          "rules": [
+            "Kvadrat tənlik ax²+bx+c=0 şəklindədir və a sıfırdan fərqli olmalıdır.",
+            "Diskriminant müsbətdirsə iki, sıfırdırsa bir (iki bərabər), mənfidirsə həqiqi kök yoxdur."
+          ],
+          "formulas": [
+            {
+              "name": "Diskriminant",
+              "expression": "D = b² − 4ac"
+            },
+            {
+              "name": "Köklər düsturu",
+              "expression": "x₁,₂ = (−b ± √D)/(2a)"
+            },
+            {
+              "name": "Viyet teoremi",
+              "expression": "x₁ + x₂ = −b/a;  x₁x₂ = c/a"
+            }
+          ]
+        },
+        {
+          "id": "berabersizlik",
+          "name": "Bərabərsizliklər",
+          "rules": [
+            "Bərabərsizliyin hər iki tərəfi müsbət ədədə vurulduqda işarə dəyişmir.",
+            "Mənfi ədədə vurduqda və ya böldükdə bərabərsizlik işarəsi əksinə çevrilir."
+          ],
+          "formulas": [
+            {
+              "name": "İşarənin dəyişməsi",
+              "expression": "a < b, k < 0  ⇒  ka > kb"
+            }
+          ]
+        },
+        {
+          "id": "funksiya",
+          "name": "Funksiya və qrafiklər",
+          "rules": [
+            "Funksiya hər bir x qiymətinə yeganə y qiyməti uyğunlaşdırır.",
+            "y=kx+b qrafiki düz xətdir."
+          ],
+          "formulas": [
+            {
+              "name": "Xətti funksiya",
+              "expression": "y = kx + b"
+            },
+            {
+              "name": "Düz mütənasib funksiya",
+              "expression": "y = kx"
+            },
+            {
+              "name": "Parabola",
+              "expression": "y = ax² + bx + c"
+            },
+            {
+              "name": "Parabolanın təpə nöqtəsinin x koordinatı",
+              "expression": "x₀ = −b/(2a)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hendese",
+      "name": "Həndəsə",
+      "topics": [
+        {
+          "id": "bucaq",
+          "name": "Bucaqlar",
+          "rules": [
+            "Düz bucaq 90°-dir.",
+            "Açıq bucaq 180°-dir.",
+            "Tam bucaq 360°-dir.",
+            "Qonşu bucaqların cəmi 180° ola bilər; qarşılıqlı bucaqlar bərabərdir."
+          ],
+          "formulas": [
+            {
+              "name": "Tamamlayıcı bucaqlar",
+              "expression": "α + β = 90°"
+            },
+            {
+              "name": "Bitişik bucaqlar",
+              "expression": "α + β = 180°"
+            }
+          ]
+        },
+        {
+          "id": "ucbucaq",
+          "name": "Üçbucaqlar",
+          "rules": [
+            "Üçbucağın daxili bucaqlarının cəmi 180°-dir.",
+            "Bərabəryanlı üçbucaqda oturacağa bitişik bucaqlar bərabərdir.",
+            "Düzbucaqlı üçbucaqda hipotenuz ən böyük tərəfdir."
+          ],
+          "formulas": [
+            {
+              "name": "Daxili bucaqların cəmi",
+              "expression": "α + β + γ = 180°"
+            },
+            {
+              "name": "Sahə",
+              "expression": "S = (a·h)/2"
+            },
+            {
+              "name": "Heron düsturu",
+              "expression": "S = √(p(p−a)(p−b)(p−c)), p=(a+b+c)/2"
+            },
+            {
+              "name": "Pifaqor teoremi",
+              "expression": "c² = a² + b²"
+            }
+          ]
+        },
+        {
+          "id": "dordbucaqlar",
+          "name": "Dördbucaqlar",
+          "rules": [
+            "Dördbucağın daxili bucaqlarının cəmi 360°-dir.",
+            "Paraleloqramın qarşı tərəfləri və qarşı bucaqları bərabərdir.",
+            "Düzbucaqlının bütün bucaqları 90°-dir.",
+            "Kvadratın bütün tərəfləri bərabər, bütün bucaqları 90°-dir."
+          ],
+          "formulas": [
+            {
+              "name": "Dördbucağın bucaqları",
+              "expression": "α+β+γ+δ = 360°"
+            },
+            {
+              "name": "Düzbucaqlının sahəsi",
+              "expression": "S = a·b"
+            },
+            {
+              "name": "Düzbucaqlının perimetri",
+              "expression": "P = 2(a+b)"
+            },
+            {
+              "name": "Kvadratın sahəsi",
+              "expression": "S = a²"
+            },
+            {
+              "name": "Kvadratın perimetri",
+              "expression": "P = 4a"
+            },
+            {
+              "name": "Paraleloqramın sahəsi",
+              "expression": "S = a·h"
+            },
+            {
+              "name": "Rombun sahəsi",
+              "expression": "S = (d₁·d₂)/2"
+            }
+          ]
+        },
+        {
+          "id": "dairə",
+          "name": "Dairə və çevrə",
+          "rules": [
+            "Çevrənin radiusu mərkəzdən çevrənin istənilən nöqtəsinə qədər məsafədir.",
+            "Diametr radiusun iki mislidir."
+          ],
+          "formulas": [
+            {
+              "name": "Diametr",
+              "expression": "d = 2r"
+            },
+            {
+              "name": "Çevrənin uzunluğu",
+              "expression": "L = 2πr = πd"
+            },
+            {
+              "name": "Dairənin sahəsi",
+              "expression": "S = πr²"
+            },
+            {
+              "name": "Sektorun sahəsi",
+              "expression": "S = (α/360°)·πr²"
+            }
+          ]
+        },
+        {
+          "id": "oxsarlıq",
+          "name": "Oxşarlıq",
+          "rules": [
+            "Oxşar fiqurların uyğun bucaqları bərabər, uyğun tərəfləri mütənasibdir.",
+            "Oxşarlıq əmsalı k olduqda perimetrlər k, sahələr k² dəfə dəyişir."
+          ],
+          "formulas": [
+            {
+              "name": "Tərəflərin nisbəti",
+              "expression": "a₁/a₂ = b₁/b₂ = c₁/c₂ = k"
+            },
+            {
+              "name": "Sahələrin nisbəti",
+              "expression": "S₁/S₂ = k²"
+            }
+          ]
+        },
+        {
+          "id": "koordinat",
+          "name": "Koordinat müstəvisi",
+          "rules": [
+            "Nöqtə (x;y) koordinatları ilə göstərilir.",
+            "İki nöqtə arasındakı məsafə Pifaqor teoremi ilə tapılır."
+          ],
+          "formulas": [
+            {
+              "name": "İki nöqtə arasındakı məsafə",
+              "expression": "d = √((x₂−x₁)² + (y₂−y₁)²)"
+            },
+            {
+              "name": "Parçanın orta nöqtəsi",
+              "expression": "M = ((x₁+x₂)/2 ; (y₁+y₂)/2)"
+            }
+          ]
+        },
+        {
+          "id": "faz hendese",
+          "name": "Fəza həndəsəsi",
+          "rules": [
+            "Prizmanın həcmi oturacağın sahəsi ilə hündürlüyün hasilidir.",
+            "Silindrin həcmi oturacağın sahəsi ilə hündürlüyün hasilidir."
+          ],
+          "formulas": [
+            {
+              "name": "Kubun həcmi",
+              "expression": "V = a³"
+            },
+            {
+              "name": "Kubun tam səthi",
+              "expression": "S = 6a²"
+            },
+            {
+              "name": "Düzbucaqlı paralelepipedin həcmi",
+              "expression": "V = abc"
+            },
+            {
+              "name": "Prizmanın həcmi",
+              "expression": "V = Sₒ·h"
+            },
+            {
+              "name": "Silindrin həcmi",
+              "expression": "V = πr²h"
+            },
+            {
+              "name": "Silindrin yan səthi",
+              "expression": "Sᵧ = 2πrh"
+            },
+            {
+              "name": "Konusun həcmi",
+              "expression": "V = (1/3)πr²h"
+            },
+            {
+              "name": "Kürənin həcmi",
+              "expression": "V = (4/3)πr³"
+            },
+            {
+              "name": "Kürənin səthi",
+              "expression": "S = 4πr²"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triqonometriya",
+      "name": "Triqonometriya",
+      "topics": [
+        {
+          "id": "triqonometrik_nisbetler",
+          "name": "Triqonometrik funksiyalar",
+          "rules": [
+            "Düzbucaqlı üçbucaqda sinus qarşı katetin hipotenuza nisbətidir.",
+            "Kosinus qonşu katetin hipotenuza nisbətidir.",
+            "Tangens qarşı katetin qonşu katetə nisbətidir."
+          ],
+          "formulas": [
+            {
+              "name": "Sinus",
+              "expression": "sin α = qarşı katet / hipotenuz"
+            },
+            {
+              "name": "Kosinus",
+              "expression": "cos α = qonşu katet / hipotenuz"
+            },
+            {
+              "name": "Tangens",
+              "expression": "tan α = qarşı katet / qonşu katet"
+            },
+            {
+              "name": "Əsas eynilik",
+              "expression": "sin²α + cos²α = 1"
+            },
+            {
+              "name": "Tangens",
+              "expression": "tan α = sin α / cos α"
+            }
+          ]
+        },
+        {
+          "id": "xususi_bucaqlar",
+          "name": "Xüsusi bucaqlar",
+          "rules": [
+            "Ən çox istifadə olunan bucaqlar 0°, 30°, 45°, 60° və 90°-dir."
+          ],
+          "formulas": [
+            {
+              "name": "sin 30°",
+              "expression": "1/2"
+            },
+            {
+              "name": "cos 30°",
+              "expression": "√3/2"
+            },
+            {
+              "name": "sin 45° = cos 45°",
+              "expression": "√2/2"
+            },
+            {
+              "name": "sin 60°",
+              "expression": "√3/2"
+            },
+            {
+              "name": "cos 60°",
+              "expression": "1/2"
+            },
+            {
+              "name": "sin 90°",
+              "expression": "1"
+            },
+            {
+              "name": "cos 0°",
+              "expression": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ardicilliqlar",
+      "name": "Ardıcıllıqlar",
+      "topics": [
+        {
+          "id": "ededi_silsile",
+          "name": "Ədədi silsilə",
+          "rules": [
+            "Ədədi silsilədə ardıcıl hədlərin fərqi sabitdir."
+          ],
+          "formulas": [
+            {
+              "name": "n-ci hədd",
+              "expression": "aₙ = a₁ + (n−1)d"
+            },
+            {
+              "name": "İlk n həddin cəmi",
+              "expression": "Sₙ = n(a₁+aₙ)/2"
+            }
+          ]
+        },
+        {
+          "id": "həndəsi_silsile",
+          "name": "Həndəsi silsilə",
+          "rules": [
+            "Həndəsi silsilədə ardıcıl hədlərin nisbəti sabitdir."
+          ],
+          "formulas": [
+            {
+              "name": "n-ci hədd",
+              "expression": "bₙ = b₁·q^(n−1)"
+            },
+            {
+              "name": "İlk n həddin cəmi",
+              "expression": "Sₙ = b₁(qⁿ−1)/(q−1), q ≠ 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ehtimal_statistika",
+      "name": "Ehtimal və statistika",
+      "topics": [
+        {
+          "id": "ehtimal",
+          "name": "Ehtimal",
+          "rules": [
+            "Bütün elementar nəticələr eyni ehtimallıdırsa, əlverişli nəticələrin sayı ümumi nəticələrin sayına bölünür.",
+            "Ehtimal 0 ilə 1 arasında olur."
+          ],
+          "formulas": [
+            {
+              "name": "Klassik ehtimal",
+              "expression": "P(A) = m/n"
+            },
+            {
+              "name": "Əks hadisə",
+              "expression": "P(Ā) = 1 − P(A)"
+            }
+          ]
+        },
+        {
+          "id": "statistika",
+          "name": "Statistika",
+          "rules": [
+            "Ədədi orta qiymət cəmin elementlərin sayına bölünməsidir.",
+            "Median sıralanmış verilənlərin ortasında yerləşən qiymətdir."
+          ],
+          "formulas": [
+            {
+              "name": "Ədədi orta",
+              "expression": "x̄ = (x₁+x₂+...+xₙ)/n"
+            },
+            {
+              "name": "Dəyişmə genişliyi",
+              "expression": "R = x_max − x_min"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "riyazi_analiz",
+      "name": "Riyazi analizə giriş",
+      "topics": [
+        {
+          "id": "limit",
+          "name": "Limit anlayışı",
+          "rules": [
+            "Limit funksiyanın arqumenti müəyyən qiymətə yaxınlaşarkən funksiyanın yaxınlaşdığı qiyməti ifadə edir."
+          ],
+          "formulas": [
+            {
+              "name": "Sabitin limiti",
+              "expression": "lim(x→a) c = c"
+            },
+            {
+              "name": "Xətti funksiyanın limiti",
+              "expression": "lim(x→a) x = a"
+            }
+          ]
+        },
+        {
+          "id": "tureme",
+          "name": "Törəmə",
+          "rules": [
+            "Törəmə funksiyanın dəyişmə sürətini göstərir.",
+            "Cəmin törəməsi törəmələrin cəminə bərabərdir."
+          ],
+          "formulas": [
+            {
+              "name": "Qüvvət funksiyası",
+              "expression": "(xⁿ)' = n·x^(n−1)"
+            },
+            {
+              "name": "Sabit",
+              "expression": "(c)' = 0"
+            },
+            {
+              "name": "Cəm",
+              "expression": "(f+g)' = f' + g'"
+            },
+            {
+              "name": "Hasil",
+              "expression": "(fg)' = f'g + fg'"
+            }
+          ]
+        },
+        {
+          "id": "inteqral",
+          "name": "İnteqral",
+          "rules": [
+            "Müəyyən inteqral qrafik altında işarəli sahəni hesablamaqda istifadə olunur.",
+            "İnteqral törəməyə əks əməliyyatdır."
+          ],
+          "formulas": [
+            {
+              "name": "Qüvvət funksiyasının inteqralı",
+              "expression": "∫xⁿ dx = x^(n+1)/(n+1) + C, n ≠ −1"
+            },
+            {
+              "name": "Sabitin inteqralı",
+              "expression": "∫c dx = cx + C"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Bu fayl əsas məktəb mövzularını və bəzi yuxarı sinif/əlavə mövzuları əhatə edən başlanğıc bazadır; bütün mümkün riyaziyyat biliklərinin tam siyahısı deyil.",
+    "Mətnləri saytında göstərməzdən əvvəl istifadə etdiyin sinif proqramına uyğun yoxla.",
+    "Hər topic obyektində rules, formulas və examples sahələrini artıra bilərsən."
+  ]
+}

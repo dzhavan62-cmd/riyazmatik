@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Düsturlar və Kalkulyatorlar — Riyazmatik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Theme Toggle Script -->
+    <script src="js/theme.js"></script>
+    <!-- JSON Database & Calculators Script -->
+    <script defer src="js/formulas-db.js"></script>
+    <script defer src="js/calculators.js"></script>
+    <style>
+        .page-hero-banner {
+            background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.15) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(4, 9, 20, 0) 80%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .filter-tags-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .tag-btn {
+            padding: 0.6rem 1.35rem;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tag-btn:hover, .tag-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 18px rgba(37, 99, 235, 0.45);
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .formula-card-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .formula-card-item:hover {
+            border-color: #3b82f6;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .formula-display {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 1.1rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 1.25rem 0;
+            color: #38bdf8;
+            overflow-x: auto;
+        }
+
+        .btn-copy-f {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--text-muted);
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-copy-f:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #fff;
+            border-color: #3b82f6;
+        }
+
+        .solver-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        #copy-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #10b981;
+            color: #fff;
+            padding: 0.85rem 1.6rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: none;
+            z-index: 2000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link active">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link">Qrafik</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <span class="search-icon"><i data-lucide="search" style="width:16px; height:16px;"></i></span>
+                    <input type="text" id="formula-search-input" onkeyup="searchFormulas()" placeholder="Düstur və ya mövzu axtar..." aria-label="Axtarış">
+                </div>
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login">Daxil ol</a>
+                <a href="#" class="btn-register">Qeydiyyat</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- HERO BANNER -->
+        <div class="page-hero-banner">
+            <div class="badge-pill" style="margin-bottom: 0.8rem;">📖 2026 Rəsmi Riyaziyyat Qaydaları və Düsturları</div>
+            <h1 style="font-size: 2.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.6rem;">Riyaziyyat Düsturları və İnteraktiv Kalkulyatorlar</h1>
+            <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto 1.5rem; font-size: 0.95rem;">Bütün siniflər üzrə rəsmi cəbr, həndəsə, triqonometriya və analiz düsturları, vizual fiqur çertyojları və həll kalkulyatorları.</p>
+
+            <!-- Filter Tags -->
+            <div class="filter-tags-row">
+                <button class="tag-btn active" onclick="filterFormulaCat('all', this)">Bütün Düsturlar</button>
+                <button class="tag-btn" onclick="filterFormulaCat('ededi_emeller', this)">Ədədlər və Hesab</button>
+                <button class="tag-btn" onclick="filterFormulaCat('cebr', this)">Cəbr</button>
+                <button class="tag-btn" onclick="filterFormulaCat('hendese', this)">Həndəsə</button>
+                <button class="tag-btn" onclick="filterFormulaCat('triqonometriya', this)">Triqonometriya</button>
+                <button class="tag-btn" onclick="filterFormulaCat('riyazi_analiz', this)">Riyazi Analiz</button>
+            </div>
+        </div>
+
+        <!-- DYNAMIC FORMULAS CONTAINER LOADED FROM JSON -->
+        <div class="formula-grid" id="formulas-container">
+            <!-- Rendered dynamically from riyaziyyat_qaydalari_dusturlari.json -->
+        </div>
+
+        <!-- SECTION 2: INTERACTIVE STEP-BY-STEP SOLVERS -->
+        <div style="margin-bottom: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2.5rem;">
+            <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--text-main);">⚡ İnteraktiv Addım-addım Həlledicilər</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.8rem; font-size: 0.9rem;">Əmsalları daxil edin, diskriminantı, kökləri və Pifaqor hipotenuzunu anında addım-addım görün.</p>
+        </div>
+
+        <div class="middle-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+
+            <!-- Solver 1: Kvadrat Tənlik -->
+            <div class="solver-card">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.4rem;">🧮 Kvadrat Tənlik Həlledicisi</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">ax² + bx + c = 0 tənliyinin əmsallarını daxil edin:</p>
+
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <input type="number" id="quad-a" class="search-bar" style="width: 100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--text-main);" placeholder="a" value="1">
+                        <input type="number" id="quad-b" class="search-bar" style="width: 100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--text-main);" placeholder="b" value="-5">
+                        <input type="number" id="quad-c" class="search-bar" style="width: 100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--text-main);" placeholder="c" value="6">
+                    </div>
+
+                    <button onclick="solveQuadratic()" class="btn-hero-primary" style="width: 100%; justify-content: center; font-size: 0.9rem;">Tənliyi Həll Et &rarr;</button>
+                </div>
+
+                <div id="quad-res" style="margin-top: 1.25rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; border-left: 4px solid #3b82f6; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                    Nəticə burada göstəriləcək.
+                </div>
+            </div>
+
+            <!-- Solver 2: Pifaqor Teoremi -->
+            <div class="solver-card">
+                <div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.4rem;">📐 Pifaqor Teoremi Kalkulyatoru</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Düzbucaqlı üçbucağın katetlərini (a və b) daxil edin:</p>
+
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <input type="number" id="pyth-a" class="search-bar" style="width: 100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--text-main);" placeholder="Katet a" value="3">
+                        <input type="number" id="pyth-b" class="search-bar" style="width: 100%; padding:0.6rem; border-radius:10px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); color:var(--text-main);" placeholder="Katet b" value="4">
+                    </div>
+
+                    <button onclick="solvePythagoras()" class="btn-hero-primary" style="width: 100%; justify-content: center; font-size: 0.9rem;">Hipotenuzu Tap &rarr;</button>
+                </div>
+
+                <div id="pyth-res" style="margin-top: 1.25rem; padding: 1rem; background: rgba(255,255,255,0.03); border-radius: 12px; border-left: 4px solid #10b981; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                    Nəticə burada göstəriləcək.
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION FOR COPY -->
+    <div id="copy-toast">✅ Düstur kopyalandı!</div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        function filterFormulaCat(cat, btn) {
+            document.querySelectorAll('.filter-tags-row .tag-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderFormulasFromJSON(cat);
+        }
+        lucide.createIcons();
+    </script>
+</body>
+</html>

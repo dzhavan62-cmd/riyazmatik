@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaPro — Master English Language Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Theme & Auth Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+        :root {
+            --bg-dark: #070d1e;
+            --bg-card: #0d1733;
+            --bg-card-hover: #142247;
+            --border-card: rgba(255, 255, 255, 0.08);
+            --primary-purple: #7c3aed;
+            --primary-blue: #2563eb;
+            --cyan-glow: #06b6d4;
+            --pink-glow: #ec4899;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        .lingua-hero {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.4) 0%, rgba(37, 99, 235, 0.3) 100%), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .lingua-hero-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(7, 13, 30, 0.65);
+            backdrop-filter: blur(2px);
+        }
+
+        .lingua-hero-content {
+            position: relative; z-index: 2; max-width: 620px;
+        }
+
+        .progress-ring-card {
+            background: #0d1733;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .circle-progress {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#06b6d4 0% 68%, rgba(255, 255, 255, 0.08) 68% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .circle-progress-inner {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: #0d1733;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .modules-5-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .module-card {
+            background: #0d1733;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            border-color: #7c3aed;
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.3);
+        }
+
+        .mod-icon {
+            width: 48px; height: 48px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 1rem;
+        }
+
+        .quote-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%), url('https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .quote-banner-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: rgba(7, 13, 30, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" style="background: rgba(7, 13, 30, 0.95);">
+        <div class="nav-container">
+            <a href="english.html" class="brand">
+                <div class="brand-logo-icon" style="background: linear-gradient(135deg, #7c3aed, #06b6d4);">🎓</div>
+                <div>
+                    <div class="brand-logo-text" style="font-size: 1.3rem;">LinguaPro</div>
+                    <div style="font-size: 0.7rem; color: #94a3b8; margin-top: -3px;">Master English Portal</div>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="english.html" class="nav-link active">🏠 Home</a></li>
+                <li><a href="#grammar" class="nav-link">📘 Grammar</a></li>
+                <li><a href="#tests" class="nav-link">📋 Tests</a></li>
+                <li><a href="#listening" class="nav-link">🎧 Listening</a></li>
+                <li><a href="#vocabulary" class="nav-link">🎴 Vocabulary</a></li>
+                <li><a href="#speaking" class="nav-link">💬 Speaking</a></li>
+                <li><a href="index.html" class="nav-link" style="color:#38bdf8; font-weight:800;">📐 Riyazmatik Portalı &rarr;</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <a href="#" class="btn-login" style="background: rgba(255,255,255,0.05);">Log In</a>
+                <a href="#" class="btn-register" style="background: linear-gradient(135deg, #7c3aed, #06b6d4);">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- TOP ROW: HERO BANNER & PROGRESS RING WIDGET -->
+        <div style="display: grid; grid-template-columns: 1fr 320px; gap: 1.5rem; margin-bottom: 2rem;">
+
+            <!-- HERO BANNER -->
+            <div class="lingua-hero">
+                <div class="lingua-hero-overlay"></div>
+                <div class="lingua-hero-content">
+                    <div class="badge-pill" style="margin-bottom: 1rem; background: rgba(124, 58, 237, 0.25); color: #c084fc; border-color: rgba(124, 58, 237, 0.4);">
+                        🇬🇧 Dream Big, Speak English!
+                    </div>
+                    <h1 style="font-size: 2.8rem; font-weight: 900; color: #fff; line-height: 1.15; margin-bottom: 0.8rem;">
+                        Master English with <span style="color:#c084fc;">LinguaPro!</span>
+                    </h1>
+                    <p style="color: #cbd5e1; font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem;">
+                        Grammar, tests, listening, vocabulary, and speaking practice — all in one interactive learning platform.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="#grammar" class="btn-hero-primary" style="background: linear-gradient(135deg, #7c3aed, #2563eb); padding: 0.85rem 1.8rem; text-decoration: none;">
+                            Start Learning <i data-lucide="arrow-right" style="width:18px; height:18px;"></i>
+                        </a>
+                        <a href="index.html" class="btn-hero-secondary" style="text-decoration: none;">
+                            📐 Riyazmatik (Matematika) &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YOUR PROGRESS CARD (MATCHING SCREENSHOT) -->
+            <div class="progress-ring-card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem;">
+                    <i data-lucide="trending-up" style="color:#06b6d4;"></i>
+                    <span style="font-weight: 800; color: #fff; font-size: 1.1rem;">Your Progress</span>
+                </div>
+
+                <div class="circle-progress">
+                    <div class="circle-progress-inner">68%</div>
+                </div>
+
+                <div style="margin-top: 0.5rem;">
+                    <div style="font-size: 0.8rem; color: #94a3b8; font-weight: 600;">Current Level</div>
+                    <div style="font-size: 1.8rem; font-weight: 900; color: #c084fc;">Level B1</div>
+                    <div style="font-size: 0.82rem; color: #34d399; font-weight: 700; margin-top: 0.2rem;">Next Level: B2 ↑</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 5 MAIN LEARNING MODULE CARDS GRID (MATCHING SCREENSHOT) -->
+        <div style="margin-bottom: 1rem;">
+            <h2 style="font-size: 1.6rem; font-weight: 800; color: #fff; margin-bottom: 1.25rem;">📘 Interactive English Modules</h2>
+        </div>
+
+        <div class="modules-5-grid">
+
+            <!-- 1. GRAMMAR -->
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon" style="background: rgba(37, 99, 235, 0.15); color: #60a5fa;">📘</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">Grammar</h3>
+                    <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Learn the English rules with clear step-by-step explanations.
+                    </p>
+                </div>
+                <a href="#grammar-rules" class="btn-hero-primary" style="justify-content: center; font-size: 0.85rem; padding: 0.6rem 1rem; text-decoration: none;">
+                    Explore &rarr;
+                </a>
+            </div>
+
+            <!-- 2. TESTS -->
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">📋</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">Tests</h3>
+                    <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Take level tests (A1, A2, B1, B2, C1) and check your knowledge.
+                    </p>
+                </div>
+                <a href="#start-tests" class="btn-hero-primary" style="justify-content: center; font-size: 0.85rem; padding: 0.6rem 1rem; text-decoration: none; background: linear-gradient(135deg, #10b981, #059669);">
+                    Start Test &rarr;
+                </a>
+            </div>
+
+            <!-- 3. LISTENING -->
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon" style="background: rgba(124, 58, 237, 0.15); color: #c084fc;">🎧</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">Listening</h3>
+                    <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Listen to audio dialogues and answer comprehension questions.
+                    </p>
+                </div>
+                <a href="#listening-audios" class="btn-hero-primary" style="justify-content: center; font-size: 0.85rem; padding: 0.6rem 1rem; text-decoration: none; background: linear-gradient(135deg, #7c3aed, #6d28d9);">
+                    Start Listening &rarr;
+                </a>
+            </div>
+
+            <!-- 4. VOCABULARY -->
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon" style="background: rgba(236, 72, 153, 0.15); color: #f472b6;">🎴</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">Vocabulary</h3>
+                    <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Learn new English words quickly with interactive flashcards.
+                    </p>
+                </div>
+                <a href="#vocabulary-words" class="btn-hero-primary" style="justify-content: center; font-size: 0.85rem; padding: 0.6rem 1rem; text-decoration: none; background: linear-gradient(135deg, #ec4899, #db2777);">
+                    Study Words &rarr;
+                </a>
+            </div>
+
+            <!-- 5. SPEAKING -->
+            <div class="module-card">
+                <div>
+                    <div class="mod-icon" style="background: rgba(249, 115, 22, 0.15); color: #fb923c;">💬</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.4rem;">Speaking</h3>
+                    <p style="font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin-bottom: 1.5rem;">
+                        Practice speaking dialogues like a native English speaker.
+                    </p>
+                </div>
+                <a href="#speaking-practice" class="btn-hero-primary" style="justify-content: center; font-size: 0.85rem; padding: 0.6rem 1rem; text-decoration: none; background: linear-gradient(135deg, #f97316, #ea580c);">
+                    Start Practice &rarr;
+                </a>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM ROW: STATISTICS, POPULAR LESSONS & QUOTE (MATCHING SCREENSHOT) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem;">
+
+            <!-- YOUR STATISTICS (MATCHING SCREENSHOT) -->
+            <div class="popular-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                    <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff;">📊 Your Statistics</h3>
+                    <a href="#details" style="font-size: 0.8rem; color: #06b6d4; text-decoration: none;">View Details &rarr;</a>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🏆</div>
+                        <div style="font-size: 1.3rem; font-weight: 900; color: #fff;">1,250</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">Total Points</div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">✅</div>
+                        <div style="font-size: 1.3rem; font-weight: 900; color: #fff;">42</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">Completed Tests</div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🎧</div>
+                        <div style="font-size: 1.3rem; font-weight: 900; color: #fff;">12 h</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">Listening Time</div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 1rem; border-radius: 14px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🔥</div>
+                        <div style="font-size: 1.3rem; font-weight: 900; color: #fff;">7 days</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- POPULAR LESSONS (MATCHING SCREENSHOT) -->
+            <div class="popular-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                    <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff;">⭐ Popular Lessons</h3>
+                    <a href="#all" style="font-size: 0.8rem; color: #06b6d4; text-decoration: none;">See All &rarr;</a>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+
+                    <div class="popular-item">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">🇬🇧</span>
+                            <div>
+                                <div class="popular-title">Present Simple Tense</div>
+                                <div class="popular-meta">Beginner · Grammar</div>
+                            </div>
+                        </div>
+                        <button style="background: rgba(37, 99, 235, 0.2); border: none; color: #60a5fa; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;">▶</button>
+                    </div>
+
+                    <div class="popular-item">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">🇬🇧</span>
+                            <div>
+                                <div class="popular-title">Past Simple Tense</div>
+                                <div class="popular-meta">Beginner · Grammar</div>
+                            </div>
+                        </div>
+                        <button style="background: rgba(37, 99, 235, 0.2); border: none; color: #60a5fa; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;">▶</button>
+                    </div>
+
+                    <div class="popular-item">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span style="font-size: 1.2rem;">🇬🇧</span>
+                            <div>
+                                <div class="popular-title">Future Tense & Modal Verbs</div>
+                                <div class="popular-meta">Intermediate · Grammar</div>
+                            </div>
+                        </div>
+                        <button style="background: rgba(37, 99, 235, 0.2); border: none; color: #60a5fa; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;">▶</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- QUOTE CARD (MATCHING SCREENSHOT) -->
+            <div class="quote-banner">
+                <div class="quote-banner-overlay"></div>
+                <div style="position: relative; z-index: 2;">
+                    <div style="font-size: 2.5rem; color: #38bdf8; font-family: serif; line-height: 1;">“</div>
+                    <blockquote style="font-size: 1.15rem; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 1rem;">
+                        The limits of my language are the limits of my world.
+                    </blockquote>
+                    <cite style="font-size: 0.85rem; color: #cbd5e1; font-style: normal;">— Ludwig Wittgenstein</cite>
+                </div>
+                <div style="position: relative; z-index: 2; margin-top: 1.5rem; text-align: right;">
+                    <span class="badge-pill" style="background: rgba(255,255,255,0.1); color: #fff;">🇬🇧 LinguaPro Quote</span>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="brand">
+                    <div class="brand-logo-icon" style="background: linear-gradient(135deg, #7c3aed, #06b6d4);">🎓</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">LinguaPro</div>
+                </div>
+                <span style="font-size: 0.85rem; color: #64748b;">Master English. Reach Higher.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="english.html" class="footer-link">LinguaPro English</a>
+                <a href="index.html" class="footer-link">Riyazmatik Portalı</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 LinguaPro & Riyazmatik. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

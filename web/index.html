@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Search Console Official Site Ownership Verification Tag -->
+    <meta name="google-site-verification" content="j5_kbu6j9erb0_5JA5HP8WKaPwFefcpN-h-X9lGwJqE" />
+
+    <!-- Google SEO Meta Tags -->
+    <title>Riyazmatik — 9, 10, 11-ci Sinif İmtahan Sınaqları və Düsturlar</title>
+    <meta name="description" content="Riyazmatik — 9, 10, 11-ci siniflər üzrə imtahan sınaqları, 300+ sual və həllər, düsturlar, kvadrat tənlik və Pifaqor kalkulyatorları, 2D qrafik plotter.">
+    <meta name="keywords" content="Riyazmatik, riyaziyyat sınaqları, 9-cu sinif riyaziyyat, 10-cu sinif riyaziyyat, 11-ci sinif riyaziyyat, pifaqor kalkulyatoru, kvadrat tenlik helli, riyaziyyat dusturlari, imtahan testleri">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Riyazmatik Portalı">
+
+    <!-- OpenGraph (Social Media Links Preview for WhatsApp / Facebook / Telegram) -->
+    <meta property="og:title" content="Riyazmatik — İnteraktiv Riyaziyyat Portalı">
+    <meta property="og:description" content="9, 10, 11-ci sinif imtahan sınaqları, düsturlar, kalkulyatorlar və 2D qrafik çəkim studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://riyazmatik.netlify.app/">
+
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Vector Icons Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- KaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <!-- Google Identity Services (Gmail Sign-In) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Theme & Real Auth Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-logo-icon">R</div>
+                <div class="brand-logo-text">Riyazmatik</div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Ana səhifə</a></li>
+                <li><a href="quiz.html" class="nav-link">Sınaqlar</a></li>
+                <li><a href="calculators.html" class="nav-link">Düsturlar</a></li>
+                <li><a href="calculator.html" class="nav-link">Kalkulyator</a></li>
+                <li><a href="lessons.html" class="nav-link">Mövzular</a></li>
+                <li><a href="results.html" class="nav-link">Nəticələr</a></li>
+                <li><a href="graph.html" class="nav-link">Qrafik</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-bar">
+                    <span class="search-icon"><i data-lucide="search" style="width:16px; height:16px;"></i></span>
+                    <input type="text" placeholder="Axtar..." aria-label="Axtarış">
+                </div>
+                <button class="theme-toggle" title="Rejim Seçimi"><i data-lucide="moon" style="width:18px; height:18px;"></i></button>
+                <button onclick="openAuthModal('login')" class="btn-login">Daxil ol</button>
+                <button onclick="openAuthModal('register')" class="btn-register">Qeydiyyat</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN HERO & PORTAL CONTAINER -->
+    <main class="main-wrapper" style="max-width: 1360px; margin: 0 auto; padding: 1.5rem;">
+
+        <!-- SECTION 1: HERO CONTAINER WITH 3D ART -->
+        <section class="hero" style="border-radius: 24px; padding: 2.5rem 2rem; margin-bottom: 2.5rem;">
+            <div class="hero-layout">
+                <!-- Hero Left Info -->
+                <div>
+                    <div class="hero-tag"><span class="star-icon">⚡</span> 2026 İnteraktiv Riyaziyyat Portalı</div>
+                    <h1 class="hero-heading">Riyaziyyatı Asan Və Effektiv Öyrən!</h1>
+                    <p class="hero-description">Bütün siniflər üzrə rəsmi imtahan proqramı, interaktiv addım-addım kalkulyatorlar, sınaq imtahanları və həllər ən müasir platformada.</p>
+
+                    <div class="hero-btn-group">
+                        <a href="quiz.html" class="btn-hero-primary">Sınağa Başla <i data-lucide="arrow-right" style="width:18px; height:18px;"></i></a>
+                        <a href="calculator.html" class="btn-hero-secondary"><i data-lucide="calculator" style="width:18px; height:18px;"></i> İnteraktiv Kalkulyatorlar</a>
+                    </div>
+                </div>
+
+                <!-- Hero Right 3D Art -->
+                <div class="hero-art-box">
+                    <img src="images/hero-art-3d.png" alt="Riyazmatik 3D İllüstrasiya" class="hero-img">
+                </div>
+            </div>
+
+            <!-- 6 FEATURE CARDS GRID -->
+            <div class="feature-grid-6" style="margin-top: 2.5rem;">
+
+                <!-- 1. Sınaqlar -->
+                <a href="quiz.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-blue"><i data-lucide="file-check-2" style="width:22px; height:22px;"></i></div>
+                        <h3>Sınaqlar</h3>
+                        <p>9, 10, 11-ci sinif imtahan sınaqları.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+
+                <!-- 2. Kalkulyatorlar -->
+                <a href="calculator.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-purple"><i data-lucide="calculator" style="width:22px; height:22px;"></i></div>
+                        <h3>Kalkulyatorlar</h3>
+                        <p>Kvadrat tənlik və Pifaqor həll et.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+
+                <!-- 3. Düsturlar -->
+                <a href="calculators.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-cyan" style="font-weight:900; font-size:1.4rem;">π</div>
+                        <h3>Düsturlar</h3>
+                        <p>Bütün rəsmi düsturlar bir yerdə.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+
+                <!-- 4. Dərslər -->
+                <a href="lessons.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-orange"><i data-lucide="play-circle" style="width:22px; height:22px;"></i></div>
+                        <h3>Dərslər</h3>
+                        <p>Mövzu qaydaları və müəllim izahları.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+
+                <!-- 5. Nəticələr -->
+                <a href="results.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-pink"><i data-lucide="bar-chart-3" style="width:22px; height:22px;"></i></div>
+                        <h3>Nəticələr</h3>
+                        <p>Düzgün cavablarını və reytingi gör.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+
+                <!-- 6. 2D Qrafik -->
+                <a href="graph.html" class="feature-card">
+                    <div>
+                        <div class="feature-icon-box icon-cyan"><i data-lucide="activity" style="width:22px; height:22px;"></i></div>
+                        <h3>Qrafik Qurucu</h3>
+                        <p>2D Riyazi funksiyaların qrafiki.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <div class="arrow-circle"><i data-lucide="arrow-right" style="width:14px; height:14px;"></i></div>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECTION 2: MIDDLE BANNER ROW (TARGET, STATS, POPULAR EXAMS) -->
+        <section class="section-block" style="margin-bottom: 3rem;">
+            <div class="middle-grid">
+
+                <!-- Left: Target Banner -->
+                <div class="target-card">
+                    <div>
+                        <div class="target-badge">Hədəfin yüksək bal toplamaqdır?</div>
+                        <h3 class="target-title">O zaman Riyazmatik səninlədir!</h3>
+                        <p class="target-sub">Davamlı məşq, siniflər üzrə rəsmi imtahan sınaqları və canlı həllər – sənə uğur gətirəcək.</p>
+                    </div>
+                    <a href="quiz.html" class="btn-hero-primary" style="width: fit-content; margin-top: 1.5rem;">İndi başla <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></a>
+                </div>
+
+                <!-- Center: Stats Grid -->
+                <div class="stats-card-grid">
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa;"><i data-lucide="users" style="width:24px; height:24px;"></i></div>
+                        <div class="stat-val">25K+</div>
+                        <div class="stat-lbl">Aktiv istifadəçi</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="background: rgba(249, 115, 22, 0.15); color: #fb923c;"><i data-lucide="book-open" style="width:24px; height:24px;"></i></div>
+                        <div class="stat-val">300+</div>
+                        <div class="stat-lbl">Sınaq Testləri</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;"><i data-lucide="video" style="width:24px; height:24px;"></i></div>
+                        <div class="stat-val">12</div>
+                        <div class="stat-lbl">Ana Mövzu</div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-box-icon" style="background: rgba(234, 179, 8, 0.15); color: #facc15;"><i data-lucide="trophy" style="width:24px; height:24px;"></i></div>
+                        <div class="stat-val">90%</div>
+                        <div class="stat-lbl">Uğur göstəricisi</div>
+                    </div>
+                </div>
+
+                <!-- Right: Popular Quizzes Linked directly to Our Actual Test Database -->
+                <div class="popular-card">
+                    <div class="section-top" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff;">🔥 Populyar sınaqlar</h3>
+                        <a href="quiz.html" class="link-all" style="font-size: 0.8rem; color: #38bdf8; text-decoration: none;">Bütün sınaqlar &rarr;</a>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+
+                        <!-- 1. 9-cu sinif: Kvadrat tənliklər -->
+                        <a href="quiz.html?grade=9&topic=kvadrat_tenlik" class="popular-item" style="text-decoration: none;">
+                            <div style="display:flex; align-items:center; gap:0.75rem;">
+                                <i data-lucide="file-text" style="width:20px; height:20px; color:#3b82f6;"></i>
+                                <div>
+                                    <div class="popular-title">9-cu Sinif: Kvadrat tənliklər Sınağı</div>
+                                    <div class="popular-meta">25 sual • 50 dəq • İmtahan Səviyyəli</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-blue" style="font-size:0.7rem;">9-cu Sinif</span>
+                        </a>
+
+                        <!-- 2. 10-cu sinif: Triqonometriya -->
+                        <a href="quiz.html?grade=10&topic=triqonometriya" class="popular-item" style="text-decoration: none;">
+                            <div style="display:flex; align-items:center; gap:0.75rem;">
+                                <i data-lucide="file-text" style="width:20px; height:20px; color:#06b6d4;"></i>
+                                <div>
+                                    <div class="popular-title">10-cu Sinif: Triqonometriya Sınağı</div>
+                                    <div class="popular-meta">25 sual • 50 dəq • İmtahan Səviyyəli</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-blue" style="font-size:0.7rem; background:rgba(6,182,212,0.15); color:#22d3ee; border-color:rgba(6,182,212,0.3);">10-cu Sinif</span>
+                        </a>
+
+                        <!-- 3. 11-ci sinif: Törəmə və tətbiqləri -->
+                        <a href="quiz.html?grade=11&topic=tureme" class="popular-item" style="text-decoration: none;">
+                            <div style="display:flex; align-items:center; gap:0.75rem;">
+                                <i data-lucide="file-text" style="width:20px; height:20px; color:#f97316;"></i>
+                                <div>
+                                    <div class="popular-title">11-ci Sinif: Törəmə və tətbiqləri Sınağı</div>
+                                    <div class="popular-meta">25 sual • 50 dəq • İmtahan Səviyyəli</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-blue" style="font-size:0.7rem; background:rgba(249,115,22,0.15); color:#fb923c; border-color:rgba(249,115,22,0.3);">11-ci Sinif</span>
+                        </a>
+
+                        <!-- 4. 11-ci sinif: İnteqral və sahə -->
+                        <a href="quiz.html?grade=11&topic=inteqral" class="popular-item" style="text-decoration: none;">
+                            <div style="display:flex; align-items:center; gap:0.75rem;">
+                                <i data-lucide="file-text" style="width:20px; height:20px; color:#a855f7;"></i>
+                                <div>
+                                    <div class="popular-title">11-ci Sinif: İnteqral və sahə Sınağı</div>
+                                    <div class="popular-meta">25 sual • 50 dəq • İmtahan Səviyyəli</div>
+                                </div>
+                            </div>
+                            <span class="badge badge-blue" style="font-size:0.7rem; background:rgba(168,85,247,0.15); color:#c084fc; border-color:rgba(168,85,247,0.3);">11-ci Sinif</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: TOPICS GRID & QUICK FORMULA PREVIEW -->
+        <section class="section-block">
+            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div>
+                    <h2 class="section-h2">❖ Mövzular və Dərslər</h2>
+                    <p class="section-sub">9, 10 və 11-ci siniflər üzrə bütün riyaziyyat mövzuları.</p>
+                </div>
+                <a href="lessons.html" class="link-all" style="color: #38bdf8; text-decoration: none;">Bütün dərslər &rarr;</a>
+            </div>
+
+            <div class="topics-grid">
+
+                <!-- Topic 1: Kvadrat tənliklər -->
+                <div class="topic-item">
+                    <div class="topic-icon-box bg-blue">🧮</div>
+                    <h4>9-cu Sinif: Kvadrat tənliklər</h4>
+                    <p>Diskriminant, köklərin tapılması, Viyet teoremi və vuruqlara ayırma.</p>
+                    <a href="quiz.html?grade=9&topic=kvadrat_tenlik" class="topic-action">Sınağı İşlə &rarr;</a>
+                </div>
+
+                <!-- Topic 2: Triqonometriya -->
+                <div class="topic-item">
+                    <div class="topic-icon-box bg-orange">📉</div>
+                    <h4>10-cu Sinif: Triqonometriya</h4>
+                    <p>Əsas triqonometrik eyniliklər, sin, cos, tan və radian çevirmələri.</p>
+                    <a href="quiz.html?grade=10&topic=triqonometriya" class="topic-action">Sınağı İşlə &rarr;</a>
+                </div>
+
+                <!-- Topic 3: Törəmə -->
+                <div class="topic-item">
+                    <div class="topic-icon-box bg-purple">⚡</div>
+                    <h4>11-ci Sinif: Törəmə və Tətbiqləri</h4>
+                    <p>Qüvvət funksiyasının törəməsi, mənası və mühüm ekstremumlar.</p>
+                    <a href="quiz.html?grade=11&topic=tureme" class="topic-action">Sınağı İşlə &rarr;</a>
+                </div>
+
+                <!-- Topic 4: İnteqral -->
+                <div class="topic-item">
+                    <div class="topic-icon-box bg-green">📐</div>
+                    <h4>11-ci Sinif: İnteqral və Sahə</h4>
+                    <p>İbtidai funksiyanın tapılması və əyrixətli trapesiyanın sahəsi.</p>
+                    <a href="quiz.html?grade=11&topic=inteqral" class="topic-action">Sınağı İşlə &rarr;</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="index.html" class="brand">
+                    <div class="brand-logo-icon">R</div>
+                    <div class="brand-logo-text" style="font-size: 1.2rem;">Riyazmatik</div>
+                </a>
+                <span style="font-size: 0.85rem; color: #64748b;">Riyaziyyatı öyrən. Sına. Uğur qazan.</span>
+            </div>
+
+            <div class="footer-nav">
+                <a href="index.html" class="footer-link">Ana səhifə</a>
+                <a href="quiz.html" class="footer-link">Sınaqlar</a>
+                <a href="calculators.html" class="footer-link">Düsturlar</a>
+                <a href="calculator.html" class="footer-link">Kalkulyator</a>
+                <a href="lessons.html" class="footer-link">Mövzular</a>
+                <a href="results.html" class="footer-link">Nəticələr</a>
+                <a href="graph.html" class="footer-link">Qrafik</a>
+            </div>
+
+            <span style="font-size: 0.8rem; color: #475569;">© 2026 Riyazmatik. Bütün hüquqlar qorunur.</span>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
